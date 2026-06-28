@@ -1,0 +1,86 @@
+/* parking.css — Parking Report: single form box */
+
+.simple-form-layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 20px;
+}
+
+.simple-form-box {
+  padding: 26px;
+}
+
+.simple-form-box .form-icon-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  background: #DCE6D2;
+  color: #45633A;
+}
+.simple-form-box .form-icon-badge svg { width: 22px; height: 22px; }
+
+.simple-form-box h3 { font-size: 16px; font-weight: 600; margin-bottom: 18px; }
+
+/* ---- Track Record card (auto-updates live after Simpan, no reload needed) ---- */
+.track-record-card { padding: 22px; }
+
+.track-record-head,
+.track-record-row {
+  display: grid;
+  grid-template-columns: 1.5fr 0.85fr 0.9fr 1.1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.track-record-head {
+  margin-bottom: 4px;
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+.track-record-head span {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--color-text-muted);
+}
+
+.track-record-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.track-record-row {
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--color-border-soft);
+  font-size: 13px;
+  animation: trackRowIn 0.3s var(--ease-out) both;
+}
+.track-record-row:last-child { border-bottom: none; }
+.track-record-row:hover { background: var(--color-bg-alt); }
+.track-record-row .tr-money {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-brand-dark);
+}
+@keyframes trackRowIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.track-empty {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 980px) {
+  .simple-form-layout { grid-template-columns: 1fr; }
+}

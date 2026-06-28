@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angkringan Hore — Cashier Report System</title>
+<meta name="theme-color" content="#C1531B">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/omset.css">
+<link rel="stylesheet" href="css/parking.css">
+<link rel="stylesheet" href="css/tips.css">
+<link rel="stylesheet" href="css/rekap.css">
+<link rel="stylesheet" href="css/akun.css">
+</head>
+<body>
+
+<!-- ============================== MOBILE/PHONE BLOCK SCREEN ============================== -->
+<div id="mobile-block-screen">
+  <div class="mobile-block-card">
+    <div class="mobile-block-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"></rect><line x1="2" y1="20" x2="22" y2="20"></line></svg>
+    </div>
+    <h2>Khusus Tampilan Laptop / Komputer</h2>
+    <p>Angkringan Hore — Cashier Report System dirancang untuk digunakan di
+    layar laptop atau komputer, bukan ponsel. Silakan buka aplikasi ini dari
+    laptop atau PC untuk pengalaman terbaik.</p>
+  </div>
+</div>
+
+<!-- ============================== LOGIN SCREEN ============================== -->
+<div id="login-screen">
+
+  <div class="login-card">
+    <img src="logo.png" alt="Angkringan Hore" class="brand-logo">
+    <h1>Angkringan Hore</h1>
+    <span class="login-subtitle">Cashier Report System</span>
+
+    <form id="login-form" class="login-form" autocomplete="off">
+      <div id="login-error" class="hidden"></div>
+      <div class="field">
+        <label for="login-username">Username</label>
+        <div class="input-with-icon">
+          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <input type="text" id="login-username" autocomplete="username" placeholder="Masukkan username">
+        </div>
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <div class="input-with-icon password-field">
+          <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+          <input type="password" id="login-password" autocomplete="current-password" placeholder="Masukkan password">
+          <button type="button" class="password-toggle" id="login-password-toggle" title="Lihat/sembunyikan password" tabindex="-1">
+            <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <svg class="icon-eye-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.4 18.4 0 0 1 4.22-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn-login">Masuk</button>
+    </form>
+
+    <div class="credit">
+        <p>
+            Designed & Developed by
+            <a href="https://github.com/afcarnegie-dev" target="_blank">Af Carnegie</a>. | &copy; 2026.
+        </p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== APP SHELL ============================== -->
+<div id="app-shell" class="hidden">
+
+  <aside id="sidebar">
+    <div class="sidebar-brand">
+      <img src="logo.png" alt="Logo Angkringan Hore">
+      <div>
+        <span class="brand-name">Angkringan Hore</span>
+        <span class="brand-sub">Cashier Report</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-page="dashboard">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></span>
+        Dashboard
+      </button>
+      <button class="nav-item" data-page="omset">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line><line x1="9" y1="15" x2="13" y2="15"></line></svg></span>
+        Omset Harian
+      </button>
+      <button class="nav-item" data-page="parking">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.5-5A2 2 0 0 1 6.4 6.5h11.2A2 2 0 0 1 19.5 8l1.5 5"></path><rect x="2" y="13" width="20" height="6" rx="2"></rect><circle cx="7" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg></span>
+        Parking Report
+      </button>
+      <button class="nav-item" data-page="tips">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.3c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.9-2.5.8-2.5 1.9 1.1 2 2.5 2 2.5-.8 2.5-2"></path></svg></span>
+        Tips Karyawan
+      </button>
+      <button class="nav-item" data-page="rekap">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="20" x2="5" y2="11"></line><line x1="12" y1="20" x2="12" y2="5"></line><line x1="19" y1="20" x2="19" y2="14"></line></svg></span>
+        Rekap Bulanan
+      </button>
+      <button class="nav-item" data-page="akun">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
+        Kelola Akun
+      </button>
+      <button class="nav-item" data-page="cashier-manage">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg></span>
+        Kelola Cashier
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="credit">
+        <p>
+            Designed & Developed <br> by
+            <a href="https://github.com/afcarnegie-dev" target="_blank">Af Carnegie</a>. | &copy; 2026.
+        </p>
+      </div>
+      <button class="btn-logout" id="btn-logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <div id="main-content">
+    <header id="topbar">
+      <div class="topbar-title">
+        <h2 id="page-title">Dashboard</h2>
+        <span class="topbar-date" id="topbar-date">-</span>
+      </div>
+      <div class="topbar-user">
+        <div class="user-meta">
+          <div class="user-name" id="user-name">-</div>
+          <div class="user-role" id="user-role">-</div>
+        </div>
+        <div class="user-avatar" id="user-avatar">A</div>
+      </div>
+    </header>
+
+    <div id="page-container">
+
+      <!-- ============================== DASHBOARD ============================== -->
+      <section id="page-dashboard" class="page active">
+        <div class="dashboard-cards">
+          <div class="card summary-card card-omset">
+            <div class="summary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line></svg></div>
+            <div>
+              <div class="summary-label">Omset Hari Ini</div>
+              <div class="summary-value" id="card-omset-value">Rp 0</div>
+            </div>
+          </div>
+          <div class="card summary-card card-parking">
+            <div class="summary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.5-5A2 2 0 0 1 6.4 6.5h11.2A2 2 0 0 1 19.5 8l1.5 5"></path><rect x="2" y="13" width="20" height="6" rx="2"></rect><circle cx="7" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg></div>
+            <div>
+              <div class="summary-label">Parking Hari Ini</div>
+              <div class="summary-value" id="card-parking-value">Rp 0</div>
+            </div>
+          </div>
+          <div class="card summary-card card-tips">
+            <div class="summary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.3c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.9-2.5.8-2.5 1.9 1.1 2 2.5 2 2.5-.8 2.5-2"></path></svg></div>
+            <div>
+              <div class="summary-label">Tips Hari Ini</div>
+              <div class="summary-value" id="card-tips-value">Rp 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-card-head">
+            <h3>Tren 7 Hari Terakhir</h3>
+            <div class="chart-legend">
+              <span><span class="dot" style="background:#C1531B"></span>Omset</span>
+              <span><span class="dot" style="background:#5E7C44"></span>Parking</span>
+              <span><span class="dot" style="background:#C28A2E"></span>Tips</span>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="dashboard-chart"></canvas></div>
+        </div>
+      </section>
+
+      <!-- ============================== OMSET HARIAN ============================== -->
+      <section id="page-omset" class="page">
+        <div class="omset-layout">
+
+          <div class="card omset-col omset-col-kiri">
+            <div class="page-section-title">Informasi Transaksi</div>
+            <div class="field-row">
+              <div class="field-group">
+                <label for="omset-shift">Shift</label>
+                <select id="omset-shift">
+                  <option value="">Pilih Shift</option>
+                  <option value="1">1</option>
+                  <option value="1 - 2">1 - 2</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="omset-cashier">Cashier</label>
+                <select id="omset-cashier">
+                  <option value="">Pilih Cashier</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="omset-tanggal">Tanggal</label>
+              <input type="text" id="omset-tanggal" readonly>
+            </div>
+            <div class="field-group">
+              <label for="omset-cash">Cash</label>
+              <input type="text" id="omset-cash" class="money-input" placeholder="Rp 0">
+            </div>
+            <div class="field-group">
+              <label for="omset-qris">QRIS</label>
+              <input type="text" id="omset-qris" class="money-input" placeholder="Rp 0">
+            </div>
+            <div class="field-group">
+              <label for="omset-cash-qris">Cash + QRIS</label>
+              <input type="text" id="omset-cash-qris" readonly value="Rp 0">
+            </div>
+          </div>
+
+          <div class="card omset-col omset-col-tengah">
+            <div class="page-section-title">Daftar Belanja</div>
+            <div class="item-list-head"><span>Nama Item</span><span>Harga</span><span></span></div>
+            <div class="item-list" id="omset-item-list"></div>
+            <button type="button" class="btn-add-item" id="omset-btn-add-item">+ Tambah Item</button>
+            <div class="item-count-note" id="omset-item-count-note">1 / 12 item</div>
+          </div>
+
+          <div class="card omset-col omset-col-kanan">
+            <div class="page-section-title">Ringkasan</div>
+            <div class="field-group">
+              <label for="omset-total-belanja">Total Belanja</label>
+              <input type="text" id="omset-total-belanja" readonly value="Rp 0">
+            </div>
+            <div class="ringkasan-divider"></div>
+            <div class="field-group">
+              <label for="omset-terima-cash">Terima Cash</label>
+              <input type="text" id="omset-terima-cash" readonly class="highlight" value="Rp 0">
+            </div>
+            <div class="field-group">
+              <label for="omset-terima-semua">Terima Cash + QRIS</label>
+              <input type="text" id="omset-terima-semua" readonly class="highlight" value="Rp 0">
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="omset-btn-simpan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
+                Simpan
+              </button>
+              <button class="btn btn-outline" id="omset-btn-print">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                Print
+              </button>
+              <button class="btn btn-secondary" id="omset-btn-pdf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                PDF
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================== PARKING REPORT ============================== -->
+      <section id="page-parking" class="page">
+        <div class="simple-form-layout">
+          <div class="card simple-form-box">
+            <div class="form-icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l1.5-5A2 2 0 0 1 6.4 6.5h11.2A2 2 0 0 1 19.5 8l1.5 5"></path><rect x="2" y="13" width="20" height="6" rx="2"></rect><circle cx="7" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>
+            </div>
+            <h3>Form Parking Report</h3>
+            <div class="field-group">
+              <label for="parking-tanggal">Tanggal</label>
+              <input type="text" id="parking-tanggal" readonly>
+            </div>
+            <div class="field-group">
+              <label for="parking-cashier">Cashier</label>
+              <select id="parking-cashier">
+                <option value="">Pilih Cashier</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="parking-total">Total Parking</label>
+              <input type="text" id="parking-total" class="money-input" placeholder="Rp 0">
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="parking-btn-simpan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
+                Simpan
+              </button>
+              <button class="btn btn-outline" id="parking-btn-print">Print</button>
+              <button class="btn btn-secondary" id="parking-btn-pdf">PDF</button>
+            </div>
+          </div>
+
+          <div class="card track-record-card">
+            <div class="page-section-title">Track Record Parking</div>
+            <div class="track-record-head">
+              <span>Hari</span><span>Waktu</span><span>Cashier</span><span>Total Parkir</span>
+            </div>
+            <div class="track-record-list" id="parking-track-record">
+              <div class="track-empty">Belum ada transaksi.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== TIPS KARYAWAN ============================== -->
+      <section id="page-tips" class="page">
+        <div class="simple-form-layout">
+          <div class="card simple-form-box">
+            <div class="form-icon-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.3c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 1.5-2.5 1.9-2.5.8-2.5 1.9 1.1 2 2.5 2 2.5-.8 2.5-2"></path></svg>
+            </div>
+            <h3>Form Tips Karyawan</h3>
+            <div class="field-group">
+              <label for="tips-tanggal">Tanggal</label>
+              <input type="text" id="tips-tanggal" readonly>
+            </div>
+            <div class="field-group">
+              <label for="tips-cashier">Cashier</label>
+              <select id="tips-cashier">
+                <option value="">Pilih Cashier</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="tips-total">Total Tips</label>
+              <input type="text" id="tips-total" class="money-input" placeholder="Rp 0">
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="tips-btn-simpan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline></svg>
+                Simpan
+              </button>
+              <button class="btn btn-outline" id="tips-btn-print">Print</button>
+              <button class="btn btn-secondary" id="tips-btn-pdf">PDF</button>
+            </div>
+          </div>
+
+          <div class="card track-record-card">
+            <div class="page-section-title">Track Record Tips</div>
+            <div class="track-record-head">
+              <span>Hari</span><span>Waktu</span><span>Cashier</span><span>Total Tips</span>
+            </div>
+            <div class="track-record-list" id="tips-track-record">
+              <div class="track-empty">Belum ada transaksi.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== REKAP BULANAN ============================== -->
+      <section id="page-rekap" class="page">
+        <div class="rekap-head">
+          <div>
+            <h2 style="font-size:18px;">Rekap Bulanan</h2>
+            <div class="rekap-period" id="rekap-period">-</div>
+          </div>
+        </div>
+
+        <div class="dashboard-cards">
+          <div class="card summary-card card-omset">
+            <div class="summary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"></path><line x1="9" y1="7" x2="15" y2="7"></line></svg></div>
+            <div>
+              <div class="summary-label">Total Omset Bulan Ini</div>
+              <div class="summary-value" id="rekap-omset-total">Rp 0</div>
+            </div>
+          </div>
+          <div class="card summary-card card-parking">
+            <div class="summary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="13" width="20" height="6" rx="2"></rect><circle cx="7" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg></div>
+            <div>
+              <div class="summary-label">Total Parking Bulan Ini</div>
+              <div class="summary-value" id="rekap-parking-total">Rp 0</div>
+            </div>
+          </div>
+          <div class="card summary-card card-tips">
+            <div class="summary-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle></svg></div>
+            <div>
+              <div class="summary-label">Total Tips Bulan Ini</div>
+              <div class="summary-value" id="rekap-tips-total">Rp 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rekap-charts">
+          <div class="card rekap-chart-card">
+            <div class="rekap-chart-head">
+              <h4>Grafik Omset Harian</h4>
+              <div class="chart-head-actions">
+                <div class="chart-month-nav">
+                  <button type="button" class="chart-month-prev" title="Bulan sebelumnya">&#8249;</button>
+                  <span class="chart-month-label">Jun 2026</span>
+                  <button type="button" class="chart-month-next" title="Bulan berikutnya">&#8250;</button>
+                </div>
+                <button class="btn-chart-pdf" id="rekap-pdf-omset" title="Export PDF Grafik Omset">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </button>
+                <button class="btn-chart-edit hidden" id="rekap-edit-omset" title="Edit nominal Omset">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="rekap-chart-omset"></canvas></div>
+          </div>
+          <div class="card rekap-chart-card">
+            <div class="rekap-chart-head">
+              <h4>Grafik Parking Harian</h4>
+              <div class="chart-head-actions">
+                <div class="chart-month-nav">
+                  <button type="button" class="chart-month-prev" title="Bulan sebelumnya">&#8249;</button>
+                  <span class="chart-month-label">Jun 2026</span>
+                  <button type="button" class="chart-month-next" title="Bulan berikutnya">&#8250;</button>
+                </div>
+                <button class="btn-chart-pdf" id="rekap-pdf-parking" title="Export PDF Grafik Parking">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </button>
+                <button class="btn-chart-edit hidden" id="rekap-edit-parking" title="Edit nominal Parking">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="rekap-chart-parking"></canvas></div>
+          </div>
+          <div class="card rekap-chart-card">
+            <div class="rekap-chart-head">
+              <h4>Grafik Tips Harian</h4>
+              <div class="chart-head-actions">
+                <div class="chart-month-nav">
+                  <button type="button" class="chart-month-prev" title="Bulan sebelumnya">&#8249;</button>
+                  <span class="chart-month-label">Jun 2026</span>
+                  <button type="button" class="chart-month-next" title="Bulan berikutnya">&#8250;</button>
+                </div>
+                <button class="btn-chart-pdf" id="rekap-pdf-tips" title="Export PDF Grafik Tips">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </button>
+                <button class="btn-chart-edit hidden" id="rekap-edit-tips" title="Edit nominal Tips">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="rekap-chart-tips"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card admin-table-card hidden" id="rekap-tracklog-card">
+          <div class="admin-table-head">
+            <h3>Track Record Edit</h3>
+            <span class="rekap-period" style="margin:0;">Riwayat koreksi data bulan ini</span>
+          </div>
+          <div class="data-table-wrap" id="rekap-tracklog-wrap">
+            <div class="table-empty">Belum ada riwayat edit bulan ini.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== KELOLA AKUN (Admin only) ============================== -->
+      <section id="page-akun" class="page">
+        <p class="akun-intro">
+          Ubah username, password, atau nama untuk setiap akun di bawah —
+          misalnya saat ada karyawan yang resign dan kredensialnya perlu
+          diganti. Tidak perlu sentuh kode sama sekali; perubahan langsung
+          berlaku untuk login selanjutnya.
+        </p>
+        <div class="akun-cards-grid" id="akun-cards-wrap"></div>
+      </section>
+
+      <!-- ============================== KELOLA CASHIER (Admin & Supervisor only) ============================== -->
+      <section id="page-cashier-manage" class="page">
+        <div id="cashier-manage-wrap"></div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================== HIDDEN RECEIPT TEMPLATES (print / pdf) ============================== -->
+<div id="receipt-omset" class="receipt-template"></div>
+<div id="receipt-parking" class="receipt-template"></div>
+<div id="receipt-tips" class="receipt-template"></div>
+
+<!-- ============================== MODAL + TOAST ============================== -->
+<div id="modal-overlay" class="hidden"></div>
+<div id="toast-container"></div>
+
+<!-- ============================== LIBRARIES (cached offline by sw.js after first load) ============================== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!-- ============================== APP MODULES ============================== -->
+<script src="js/utils.js"></script>
+<script src="js/db.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cashiers.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/omset.js"></script>
+<script src="js/parking.js"></script>
+<script src="js/tips.js"></script>
+<script src="js/rekap.js"></script>
+<script src="js/akun.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* offline-first still works without SW */ });
+    });
+  }
+</script>
+</body>
+</html>

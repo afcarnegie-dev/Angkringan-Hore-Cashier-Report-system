@@ -1,0 +1,157 @@
+/* akun.css — Kelola Akun (Admin-only account management) */
+
+.akun-intro {
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  max-width: 640px;
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+
+.akun-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.akun-card { padding: 22px; }
+
+.akun-card-head { margin-bottom: 16px; }
+
+.akun-field-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+.akun-field-label {
+  width: 80px;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--color-text-muted);
+}
+.akun-field-value {
+  flex: 1;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  word-break: break-all;
+}
+.akun-toggle-pass {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: var(--color-bg-alt);
+  border-radius: 7px;
+  color: var(--color-text-secondary);
+  transition: background 0.15s var(--ease-out);
+}
+.akun-toggle-pass svg { width: 13px; height: 13px; }
+.akun-toggle-pass:hover { background: var(--color-border); }
+
+.akun-role-desc {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.akun-card-actions { margin-top: 18px; }
+
+/* ---- Access denied (Cashier role viewing Kelola Akun / Kelola Cashier) ---- */
+.access-denied-card {
+  grid-column: 1 / -1;
+  padding: 48px 32px;
+  text-align: center;
+}
+.access-denied-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.access-denied-icon svg { width: 26px; height: 26px; }
+.access-denied-card h3 { font-size: 17px; margin-bottom: 8px; }
+.access-denied-card p {
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  max-width: 380px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ---- Kelola Cashier: chip list ---- */
+.cashier-manage-card { padding: 24px; max-width: 320px; }
+
+.cashier-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 18px;
+  min-height: 36px;
+}
+.cashier-chip-empty {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.cashier-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px 7px 14px;
+  border-radius: 20px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-dark);
+  font-size: 13px;
+  font-weight: 600;
+  animation: itemRowIn 0.22s var(--ease-out) both;
+}
+.cashier-chip-remove {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(193, 83, 27, 0.18);
+  color: var(--color-brand-dark);
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s var(--ease-out), color 0.15s var(--ease-out);
+}
+.cashier-chip-remove:hover { background: var(--color-danger); color: #fff; }
+
+.cashier-add-row {
+  display: flex;
+  gap: 10px;
+}
+.cashier-add-row input {
+  flex: 1;
+  padding: 10px 13px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 0.16s var(--ease-out);
+}
+.cashier-add-row input:focus { border-color: var(--color-brand); }
+
+@media (max-width: 1180px) {
+  .akun-cards-grid { grid-template-columns: 1fr; }
+}
